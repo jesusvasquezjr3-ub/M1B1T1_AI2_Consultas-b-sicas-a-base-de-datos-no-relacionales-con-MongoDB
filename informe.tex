@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper,titlepage]{article}
+\input{formato-ub}
+\renewcommand{\tituloinforme}{Consultas a bases de datos no relacionales con MongoDB}
+\renewcommand{\subtituloinforme}{Actividad M1B1T1\_AI2}
+\renewcommand{\moduloinforme}{Módulo 1. Herramientas de Big Data}
+\renewcommand{\fechainforme}{30 de noviembre de 2026}
+\InputIfFileExists{evidencias-local.tex}{}{}
+\newcommand{\evidencia}[1]{%
+  \IfFileExists{captura-#1.png}{%
+    \par\smallskip
+    La consulta devolvió \textbf{\csname total#1\endcsname} registros.
+    La Figura~\ref{fig:consulta-#1} muestra los primeros cuatro registros.
+    \begin{figure}[!htb]
+      \centering
+      \includegraphics[width=.87\linewidth,height=.45\textheight,keepaspectratio]{captura-#1.png}
+      \caption{Salida de Mongo Shell. Captura propia de la ejecución en la base asignada.}
+      \label{fig:consulta-#1}
+    \end{figure}%
+  }{}%
+}
+\begin{document}
+\portadainforme
+\pagenumbering{roman}
+\pdfbookmark[1]{Índice}{indice}
+\tableofcontents
+\clearpage
+\pdfbookmark[1]{Resumen}{resumen}
+\section*{Resumen}
+Las diez consultas se ejecutaron en Mongo Shell 4.4.6 sobre las colecciones
+\texttt{restaurants}, \texttt{mails} y \texttt{companies} de la base asignada.
+Las consultas 1 a 5 usan \texttt{find()}. Las consultas 6 a 10 usan \texttt{aggregate()}.
+Se recorrió cada cursor para contar todos los documentos devueltos.
+\clearpage
+\pagenumbering{arabic}
+
+\section{Panaderías del Bronx}
+\lstinputlisting[language=JavaScript]{consulta-01.js}
+\evidencia{01}
+\clearpage
+\section{Mensajes del remitente indicado}
+\lstinputlisting[language=JavaScript]{consulta-02.js}
+\evidencia{02}
+\clearpage
+\section{Empresas fundadas en 2005}
+\lstinputlisting[language=JavaScript]{consulta-03.js}
+\evidencia{03}
+\clearpage
+\section{Nombres y correos de empresas de categoría web}
+\lstinputlisting[language=JavaScript]{consulta-04.js}
+Se conserva cada empresa de la categoría web, aunque no tenga un correo registrado.
+\evidencia{04}
+\clearpage
+\section{Restaurantes con al menos una calificación B}
+\lstinputlisting[language=JavaScript]{consulta-05.js}
+La proyección posicional devuelve la primera inspección con B de cada restaurante que cumple el filtro~\cite{mongo-proyeccion}.
+\evidencia{05}
+\clearpage
+\section{Número de restaurantes por tipo de cocina}
+\lstinputlisting[language=JavaScript]{consulta-06.js}
+\evidencia{06}
+\clearpage
+\section{Puntuación promedio por restaurante}
+\lstinputlisting[language=JavaScript]{consulta-07.js}
+Se calcula la media de las puntuaciones numéricas de cada restaurante. MongoDB devuelve \texttt{null} cuando no hay puntuaciones numéricas disponibles~\cite{mongo-promedio}.
+\evidencia{07}
+\clearpage
+\section{Número de mensajes por remitente}
+\lstinputlisting[language=JavaScript]{consulta-08.js}
+Cada grupo corresponde a una dirección de remitente. Se excluyen los valores vacíos y los que no son texto.
+\evidencia{08}
+\clearpage
+\section{Adquisiciones superiores a 20 millones de dólares}
+\lstinputlisting[language=JavaScript]{consulta-09.js}
+La comparación se aplica a importes registrados en USD. El año proviene del registro de adquisición.
+\evidencia{09}
+\clearpage
+\section{Restaurantes con A en todas sus inspecciones}
+\lstinputlisting[language=JavaScript]{consulta-10.js}
+Se requiere al menos una inspección y se descarta cualquier restaurante que tenga una calificación distinta de A.
+\evidencia{10}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Bibliografía}
+\begin{thebibliography}{9}
+\bibitem{mongo-proyeccion}
+MongoDB, Inc., \enquote{\$ (projection operator),} \textit{MongoDB Database Manual}. [En línea]. Disponible en: \url{https://www.mongodb.com/docs/manual/reference/operator/projection/positional/}. [Consulta: 30 nov. 2026].
+\bibitem{mongo-promedio}
+MongoDB, Inc., \enquote{\$avg (expression),} \textit{MongoDB Database Manual}. [En línea]. Disponible en: \url{https://www.mongodb.com/docs/manual/reference/expression/avg/}. [Consulta: 30 nov. 2026].
+\end{thebibliography}
+\end{document}
