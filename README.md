@@ -9,13 +9,6 @@
 | Módulo | Módulo 1. Herramientas de Big Data |
 | Bloque | Bloque 1. Herramientas de BBDD, Cloud y Git |
 | Tema | Tema 1. Herramientas de gestión del dato |
-| Identificador | M1B1T1_AI2 |
-| Modalidad | Actividad individual |
-| Fecha de apertura | 17/11/2026, 00:05 |
-| Fecha límite indicada en plataforma | 30/11/2026, 23:55 |
-| Ponderación respecto al módulo | 15% |
-| Formato de entrega | PDF |
-| Extensión | Libre |
 
 ## 2. Descripción de la tarea
 
